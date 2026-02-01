@@ -24,7 +24,7 @@ contract DogeMoonTokenTest is Test {
     event Whitelisted(address indexed account);
 
     function setUp() public {
-        owner = address(this);
+        owner = makeAddr("owner");
         teamWallet = makeAddr("team");
         alice = makeAddr("alice");
         bob = makeAddr("bob");
@@ -51,13 +51,16 @@ contract DogeMoonTokenTest is Test {
         vm.expectEmit(true, true, true, true);
         emit TradingEnabled();
         
+        vm.prank(owner);
         token.enableTrading();
         assertTrue(token.tradingEnabled());
     }
     
     function test_RevertWhen_EnableTradingTwice() public {
+        vm.prank(owner);
         token.enableTrading();
         
+        vm.prank(owner);
         vm.expectRevert("Trading already enabled");
         token.enableTrading();
     }
@@ -90,6 +93,7 @@ contract DogeMoonTokenTest is Test {
         vm.prank(owner);
         token.transfer(alice, 1000);
         
+        vm.prank(owner);
         token.enableTrading();
         
         vm.prank(alice);
@@ -100,6 +104,7 @@ contract DogeMoonTokenTest is Test {
     }
     
     function test_Blacklist() public {
+        vm.prank(owner);
         token.addToBlacklist(alice);
         assertTrue(token.blacklist(alice));
     }
@@ -108,7 +113,9 @@ contract DogeMoonTokenTest is Test {
         vm.prank(owner);
         token.transfer(alice, 1000);
         
+        vm.prank(owner);
         token.addToBlacklist(alice);
+        vm.prank(owner);
         token.enableTrading();
         
         vm.prank(alice);
@@ -120,7 +127,9 @@ contract DogeMoonTokenTest is Test {
         vm.prank(owner);
         token.transfer(alice, 1000);
         
+        vm.prank(owner);
         token.addToBlacklist(bob);
+        vm.prank(owner);
         token.enableTrading();
         
         vm.prank(alice);
@@ -129,12 +138,15 @@ contract DogeMoonTokenTest is Test {
     }
     
     function test_RemoveFromBlacklist() public {
+        vm.prank(owner);
         token.addToBlacklist(alice);
+        vm.prank(owner);
         token.removeFromBlacklist(alice);
         assertFalse(token.blacklist(alice));
     }
     
     function test_Whitelist() public {
+        vm.prank(owner);
         token.addToWhitelist(alice);
         assertTrue(token.whitelist(alice));
     }
@@ -146,6 +158,7 @@ contract DogeMoonTokenTest is Test {
         vm.expectEmit(true, true, true, true);
         emit TokensBurned(owner, burnAmount);
         
+        vm.prank(owner);
         token.burn(burnAmount);
         
         assertEq(token.balanceOf(owner), initialBalance - burnAmount);
@@ -207,6 +220,7 @@ contract DogeMoonTokenTest is Test {
         vm.deal(address(token), 1 ether);
         
         uint256 ownerBalanceBefore = owner.balance;
+        vm.prank(owner);
         token.recoverETH();
         
         assertEq(owner.balance - ownerBalanceBefore, 1 ether);
@@ -214,11 +228,13 @@ contract DogeMoonTokenTest is Test {
     }
     
     function test_RevertWhen_RecoverTokensSelf() public {
+        vm.prank(owner);
         vm.expectRevert("Cannot recover DOGE2MOON");
         token.recoverTokens(address(token), 1000);
     }
     
     function test_RevertWhen_BlacklistOwner() public {
+        vm.prank(owner);
         vm.expectRevert("Cannot blacklist owner");
         token.addToBlacklist(owner);
     }

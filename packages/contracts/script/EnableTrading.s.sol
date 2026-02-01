@@ -7,7 +7,7 @@ import "../src/DogeMoonToken.sol";
 contract EnableTrading is Script {
     function run() external {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
-        address tokenAddress = vm.envAddress("TOKEN_ADDRESS");
+        address payable tokenAddress = payable(vm.envAddress("TOKEN_ADDRESS"));
         
         vm.startBroadcast(deployerPrivateKey);
         

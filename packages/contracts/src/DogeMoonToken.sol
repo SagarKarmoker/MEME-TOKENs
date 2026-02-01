@@ -28,7 +28,10 @@ contract DogeMoonToken is ERC20, ERC20Burnable, ERC20Permit, Ownable {
     event TokensBurned(address indexed burner, uint256 amount);
     
     modifier canTrade(address from, address to) {
-        require(tradingEnabled || whitelist[from] || whitelist[to], "Trading not enabled");
+        // Allow burns (to address(0)) and mints (from address(0)) even when trading is disabled
+        if (to != address(0) && from != address(0)) {
+            require(tradingEnabled || whitelist[from] || whitelist[to], "Trading not enabled");
+        }
         require(!blacklist[from] && !blacklist[to], "Address blacklisted");
         _;
     }
@@ -40,15 +43,15 @@ contract DogeMoonToken is ERC20, ERC20Burnable, ERC20Permit, Ownable {
     {
         require(_teamWallet != address(0), "Invalid team wallet");
         
+        // Whitelist team and owner first
+        whitelist[_teamWallet] = true;
+        whitelist[msg.sender] = true;
+        
         // Mint team allocation
         _mint(_teamWallet, TEAM_ALLOCATION);
         
         // Mint remaining supply to contract creator
         _mint(msg.sender, MAX_SUPPLY - TEAM_ALLOCATION);
-        
-        // Whitelist team and owner
-        whitelist[_teamWallet] = true;
-        whitelist[msg.sender] = true;
         
         // Initially disable trading
         tradingEnabled = false;
@@ -100,7 +103,8 @@ contract DogeMoonToken is ERC20, ERC20Burnable, ERC20Permit, Ownable {
     
     // Emergency function to recover stuck ETH
     function recoverETH() external onlyOwner {
-        payable(owner()).transfer(address(this).balance);
+        (bool success,) = payable(owner()).call{value: address(this).balance}("");
+        require(success, "ETH transfer failed");
     }
     
     // Emergency function to recover stuck ERC20 tokens
