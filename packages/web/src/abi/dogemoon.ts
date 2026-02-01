@@ -64,6 +64,6 @@ export const DOGEMOON_ABI = [
 
 export const TOKEN_ADDRESS = {
   mainnet: '0x0000000000000000000000000000000000000000' as `0x${string}`,
-  sepolia: '0x0000000000000000000000000000000000000000' as `0x${string}`,
+  sepolia: '0x149E2A8C15c81b7Ccb901C62D2De5C24A5467d06' as `0x${string}`,
   hardhat: '0x5FbDB2315678afecb367f032d93F642f64180aa3' as `0x${string}`,
 };

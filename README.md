@@ -81,6 +81,17 @@ npm run web:dev
 npm run web:build
 ```
 
+## 🚀 Deployment
+
+The smart contract has been deployed to Sepolia testnet:
+
+- **Contract Address**: `0x149E2A8C15c81b7Ccb901C62D2De5C24A5467d06`
+- **Network**: Ethereum Sepolia Testnet
+- **Trading Status**: Enabled
+- **Block Explorer**: [Etherscan Sepolia](https://sepolia.etherscan.io/address/0x149E2A8C15c81b7Ccb901C62D2De5C24A5467d06)
+
+The web application is configured to interact with this deployed contract on Sepolia.
+
 ## 🎯 Features
 
 ### Smart Contract (DogeMoonToken)
