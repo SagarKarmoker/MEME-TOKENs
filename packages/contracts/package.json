@@ -1,0 +1,21 @@
+{
+  "name": "@erc20-meme/contracts",
+  "version": "1.0.0",
+  "description": "ERC20 Meme Coin Smart Contracts - Foundry",
+  "private": true,
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vv",
+    "test:verbose": "forge test -vvv",
+    "coverage": "forge coverage",
+    "format": "forge fmt",
+    "lint": "forge fmt --check",
+    "deploy:local": "forge script script/DeployDogeMoon.s.sol --broadcast --fork-url http://localhost:8545",
+    "deploy:testnet": "forge script script/DeployDogeMoon.s.sol --rpc-url sepolia --broadcast --verify",
+    "deploy:mainnet": "forge script script/DeployDogeMoon.s.sol --rpc-url mainnet --broadcast --verify",
+    "verify": "forge verify-contract"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.0.0"
+  }
+}
