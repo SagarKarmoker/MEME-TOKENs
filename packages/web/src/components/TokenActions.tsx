@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useAccount, useWriteContract, useChainId, useWaitForTransactionReceipt } from 'wagmi';
 import { DOGEMOON_ABI, TOKEN_ADDRESS } from '../abi/dogemoon';
-import { parseUnits, formatUnits } from 'viem';
+import { parseUnits } from 'viem';
 import './TokenActions.css';
 
 export function TokenActions() {
-  const { address } = useAccount();
+  const { } = useAccount();
   const chainId = useChainId();
   const [transferTo, setTransferTo] = useState('');
   const [transferAmount, setTransferAmount] = useState('');
