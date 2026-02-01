@@ -93,7 +93,7 @@ npm run web:build
 - **Emergency Recovery**: Recover stuck ETH/tokens
 
 ### Frontend
-- **Wallet Integration**: ConnectKit + Wagmi for seamless wallet connection
+- **Wallet Integration**: Wagmi for seamless wallet connection
 - **Token Info Display**: Real-time balance, total supply, trading status
 - **Transfer Functionality**: Send tokens to any address
 - **Burn Functionality**: Burn tokens directly from UI

@@ -7,7 +7,6 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "turbo run build",
     "dev": "turbo run dev --parallel",
     "test": "turbo run test",
     "lint": "turbo run lint",
@@ -15,8 +14,8 @@
     "contracts:build": "cd packages/contracts && forge build",
     "contracts:test": "cd packages/contracts && forge test",
     "contracts:deploy": "cd packages/contracts && forge script",
-    "web:dev": "cd packages/web && pnpm dev",
-    "web:build": "cd packages/web && pnpm build"
+    "web:dev": "cd packages/web && npm run dev",
+    "web:build": "cd packages/web && npm run build"
   },
   "devDependencies": {
     "turbo": "^2.0.0"
